@@ -1,0 +1,67 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "AL Project",
+  "scopeName": "source.alp",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#entry"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.alp",
+          "match": "#[^#\\n]*#"
+        },
+        {
+          "name": "comment.line.number-sign.alp",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "entry": {
+      "match": "^\\s*([A-Za-z_][A-Za-z0-9_]*)\\s*(=)\\s*(.*)$",
+      "captures": {
+        "1": {
+          "patterns": [
+            {
+              "name": "keyword.other.key.alp",
+              "match": "^(name|version|type|entry|output|out|mem|target|fast|cache|header|icon|file|embed)$"
+            },
+            {
+              "name": "invalid.illegal.key.alp",
+              "match": ".*"
+            }
+          ]
+        },
+        "2": {
+          "name": "keyword.operator.assignment.alp"
+        },
+        "3": {
+          "patterns": [
+            {
+              "name": "string.quoted.double.alp",
+              "match": "\"[^\"]*\""
+            },
+            {
+              "name": "constant.language.alp",
+              "match": "\\b(binary|library|shared|gc|own|arena|host|true|false|yes|no)\\b"
+            },
+            {
+              "name": "keyword.operator.assignment.alp",
+              "match": "="
+            },
+            {
+              "name": "string.unquoted.path.alp",
+              "match": "\\S+"
+            }
+          ]
+        }
+      }
+    }
+  }
+}

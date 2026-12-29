@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "AL Library Archive",
+  "scopeName": "source.all",
+  "patterns": [
+    {
+      "name": "keyword.control.header.all",
+      "match": "^ALL1$"
+    },
+    {
+      "match": "^(name|version|native|count)(=)(.*)$",
+      "captures": {
+        "1": {
+          "name": "keyword.other.meta.all"
+        },
+        "2": {
+          "name": "keyword.operator.all"
+        },
+        "3": {
+          "name": "string.unquoted.meta.all"
+        }
+      }
+    },
+    {
+      "match": "^(@)([^\\s]+)\\s+(\\d+)$",
+      "captures": {
+        "1": {
+          "name": "punctuation.definition.entry.all"
+        },
+        "2": {
+          "name": "entity.name.section.entry.all"
+        },
+        "3": {
+          "name": "constant.numeric.length.all"
+        }
+      }
+    },
+    {
+      "include": "source.al"
+    }
+  ]
+}

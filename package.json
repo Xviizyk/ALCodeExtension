@@ -1,0 +1,175 @@
+{
+  "name": "alternative-language",
+  "displayName": "Alternative Language (AL)",
+  "description": "Syntax highlighting, diagnostics, IntelliSense, formatting and project support for AL (.alc, .alp, .all, .als).",
+  "version": "1.0.0",
+  "publisher": "alternative-language",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Snippets",
+    "Formatters"
+  ],
+  "icon": "images/icon.png",
+  "main": "./extension.js",
+  "activationEvents": [
+    "workspaceContains:**/*.alp"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "al",
+        "aliases": [
+          "Alternative Language",
+          "AL"
+        ],
+        "extensions": [
+          ".alc"
+        ],
+        "configuration": "./language-configuration.json"
+      },
+      {
+        "id": "al-project",
+        "aliases": [
+          "AL Project",
+          "Alternative Language Project"
+        ],
+        "extensions": [
+          ".alp"
+        ],
+        "icon": {
+          "light": "./images/alp.svg",
+          "dark": "./images/alp.svg"
+        },
+        "configuration": "./alp-language-configuration.json"
+      },
+      {
+        "id": "al-library",
+        "aliases": [
+          "AL Library Archive",
+          "Alternative Language Library"
+        ],
+        "extensions": [
+          ".all"
+        ],
+        "icon": {
+          "light": "./images/all.svg",
+          "dark": "./images/all.svg"
+        },
+        "configuration": "./alp-language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "al",
+        "scopeName": "source.al",
+        "path": "./syntaxes/al.tmLanguage.json"
+      },
+      {
+        "language": "al-project",
+        "scopeName": "source.alp",
+        "path": "./syntaxes/alp.tmLanguage.json"
+      },
+      {
+        "language": "al-library",
+        "scopeName": "source.all",
+        "path": "./syntaxes/all.tmLanguage.json"
+      }
+    ],
+    "snippets": [
+      {
+        "language": "al",
+        "path": "./snippets/al.json"
+      },
+      {
+        "language": "al-project",
+        "path": "./snippets/alp.json"
+      }
+    ],
+    "commands": [
+      {
+        "command": "al.selectCompiler",
+        "title": "AL: Select Compiler Executable..."
+      },
+      {
+        "command": "al.buildProject",
+        "title": "AL: Build Project (.alp)"
+      },
+      {
+        "command": "al.runProject",
+        "title": "AL: Run Project (.alp)"
+      },
+      {
+        "command": "al.checkFile",
+        "title": "AL: Check Current File"
+      },
+      {
+        "command": "al.formatFile",
+        "title": "AL: Format Current File"
+      },
+      {
+        "command": "al.inspectLib",
+        "title": "AL: Inspect Library (.all)"
+      },
+      {
+        "command": "al.restartServer",
+        "title": "AL: Restart Language Server"
+      }
+    ],
+    "menus": {
+      "commandPalette": [
+        {
+          "command": "al.checkFile",
+          "when": "editorLangId == al"
+        },
+        {
+          "command": "al.formatFile",
+          "when": "editorLangId == al"
+        },
+        {
+          "command": "al.inspectLib",
+          "when": "editorLangId == al-library"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "al.inspectLib",
+          "when": "resourceExtname == .all",
+          "group": "7_modification"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "Alternative Language",
+      "properties": {
+        "al.compilerPath": {
+          "type": "string",
+          "default": "",
+          "description": "Path to the alc compiler executable (used for --lsp, build, format and check). Empty = search <workspace>/bin/alc and PATH."
+        },
+        "al.trace.server": {
+          "type": "string",
+          "enum": [
+            "off",
+            "messages",
+            "verbose"
+          ],
+          "default": "off",
+          "description": "Traces communication between VS Code and `alc --lsp`."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "package": "vsce package --allow-missing-repository"
+  },
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  },
+  "devDependencies": {
+    "@vscode/vsce": "^3.0.0"
+  }
+}

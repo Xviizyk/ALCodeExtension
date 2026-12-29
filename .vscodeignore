@@ -1,0 +1,7 @@
+.vscode/**
+scripts/**
+server/**
+*.vsix
+*.bak
+**/*.bak
+.gitignore

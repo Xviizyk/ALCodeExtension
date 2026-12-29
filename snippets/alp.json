@@ -1,0 +1,44 @@
+{
+  "Binary Project": {
+    "prefix": "alp-bin",
+    "body": [
+      "# Alternative Language Project #",
+      "name=${1:${TM_FILENAME_BASE}}",
+      "version=${2:1.0}",
+      "type=binary",
+      "entry=${3:src/Main.alc}",
+      "output=${4:bin/${1:${TM_FILENAME_BASE}}}",
+      "mem=${5|gc,own,arena|}",
+      "target=${6|host,linux-x64,windows-x64,linux-arm64,windows-arm64|}",
+      "cache=true"
+    ],
+    "description": "Binary executable .alp project"
+  },
+  "Library Project": {
+    "prefix": "alp-lib",
+    "body": [
+      "# Alternative Language Library Project #",
+      "name=${1:${TM_FILENAME_BASE}}",
+      "version=${2:1.0}",
+      "type=library",
+      "file=${3:src/Lib.alc}",
+      "output=${4:build/${1:${TM_FILENAME_BASE}}.all}",
+      "mem=${5|gc,own,arena|}"
+    ],
+    "description": "Source archive (.all) .alp project"
+  },
+  "Shared Native Project": {
+    "prefix": "alp-shared",
+    "body": [
+      "# Alternative Language Shared Library Project #",
+      "name=${1:${TM_FILENAME_BASE}}",
+      "version=${2:1.0}",
+      "type=shared",
+      "file=${3:src/Exports.alc}",
+      "output=${4:build/${1:${TM_FILENAME_BASE}}.als}",
+      "header=${5:build/${1:${TM_FILENAME_BASE}}.h}",
+      "target=${6|host,linux-x64,windows-x64,linux-arm64,windows-arm64|}"
+    ],
+    "description": "Native shared library (.als) .alp project"
+  }
+}

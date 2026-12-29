@@ -1,0 +1,189 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Alternative Language",
+  "scopeName": "source.al",
+  "patterns": [
+    {
+      "include": "#comments"
+    },
+    {
+      "include": "#strings"
+    },
+    {
+      "include": "#embedDecl"
+    },
+    {
+      "include": "#useDecl"
+    },
+    {
+      "include": "#declNames"
+    },
+    {
+      "include": "#typeAfterAs"
+    },
+    {
+      "include": "#numbers"
+    },
+    {
+      "include": "#keywords"
+    },
+    {
+      "include": "#types"
+    },
+    {
+      "include": "#constants"
+    },
+    {
+      "include": "#operators"
+    },
+    {
+      "include": "#calls"
+    },
+    {
+      "include": "#classes"
+    }
+  ],
+  "repository": {
+    "comments": {
+      "patterns": [
+        {
+          "name": "comment.block.al",
+          "match": "#[^#\\n]*#"
+        },
+        {
+          "name": "comment.line.number-sign.al",
+          "match": "#.*$"
+        }
+      ]
+    },
+    "strings": {
+      "name": "string.quoted.double.al",
+      "begin": "\"",
+      "end": "\"|$",
+      "patterns": [
+        {
+          "name": "constant.character.escape.al",
+          "match": "\\\\."
+        }
+      ]
+    },
+    "numbers": {
+      "name": "constant.numeric.al",
+      "match": "\\b\\d+(\\.\\d+)?[FDL]?\\b"
+    },
+    "keywords": {
+      "patterns": [
+        {
+          "name": "keyword.control.al",
+          "match": "\\b(If|Else|While|For|In|Range|Return|Break|Continue|Match|When|Default|Try|Catch|Finally|Throw)\\b"
+        },
+        {
+          "name": "keyword.other.al",
+          "match": "\\b(Use|Embed|Class|Interface|Enum|By|Implements|Set|As|Of|To|Lambda)\\b"
+        },
+        {
+          "name": "storage.type.modifier.al",
+          "match": "\\b(Public|Private|Protected|Static|Abstract|Override|Maybe|NotMaybe|Link|Reference|Shared)\\b"
+        },
+        {
+          "name": "variable.language.al",
+          "match": "\\b(This|Base)\\b"
+        },
+        {
+          "name": "keyword.operator.word.al",
+          "match": "\\b(And|Or|Not|IsNot|IsA|Is|Otherwise)\\b"
+        }
+      ]
+    },
+    "types": {
+      "patterns": [
+        {
+          "name": "storage.type.primitive.al",
+          "match": "\\b(Integer|Long|Float|Double|Boolean|String|Void|List|Map|Func|Error)\\b"
+        },
+        {
+          "name": "support.class.builtin.al",
+          "match": "\\b(Terminal|System|File|Directory|Path|Text|Math|MathI|MathL|MathF|MathD|Bits|Unsafe|Memory|Graphics|GraphicsEvent|Audio|Font|TtfFont|Svg|Theme|Process|Clipboard|Assets|StringBuilder|Random|Vector2F|Vector2I|Vector3F|Vector3I|Vector4F|Vector4I|AlLang|AlFormat|AlSyntax|Gpu|GpuShaders|Spirv|SpirvCompiler|GpuBuffer|GpuBufferF32|GpuBufferI32|Vec2|Vec3|Vec4)\\b"
+        }
+      ]
+    },
+    "constants": {
+      "name": "constant.language.al",
+      "match": "\\b(True|False|Null)\\b"
+    },
+    "operators": {
+      "name": "keyword.operator.al",
+      "match": "\\+=|-=|\\*=|/=|==|!=|<=|>=|&&|\\|\\||[-+*/%=<>!]"
+    },
+    "calls": {
+      "name": "entity.name.function.al",
+      "match": "\\b[A-Za-z_]\\w*(?=\\s*\\()"
+    },
+    "classes": {
+      "name": "entity.name.type.class.al",
+      "match": "\\b[A-Z][A-Za-z0-9_]*(?=\\s*\\.)"
+    },
+    "embedDecl": {
+      "match": "^\\s*(Embed)\\s+(\"[^\"]*\")(?:\\s+(As)\\s+(\"[^\"]*\"))?",
+      "captures": {
+        "1": {
+          "name": "keyword.other.al"
+        },
+        "2": {
+          "name": "string.quoted.double.al"
+        },
+        "3": {
+          "name": "keyword.other.al"
+        },
+        "4": {
+          "name": "string.quoted.double.al"
+        }
+      }
+    },
+    "useDecl": {
+      "match": "^\\s*(Use)\\s+((?:\\.\\.?/|/)*[A-Za-z_][\\w./-]*)(?:\\s+(As)\\s+([A-Za-z_]\\w*))?",
+      "captures": {
+        "1": {
+          "name": "keyword.other.al"
+        },
+        "2": {
+          "name": "entity.name.type.class.al"
+        },
+        "3": {
+          "name": "keyword.other.al"
+        },
+        "4": {
+          "name": "entity.name.type.class.al"
+        }
+      }
+    },
+    "declNames": {
+      "match": "\\b(Class|Interface|Enum|By)\\s+([A-Za-z_]\\w*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.al"
+        },
+        "2": {
+          "name": "entity.name.type.class.al"
+        }
+      }
+    },
+    "typeAfterAs": {
+      "match": "\\b(As|To|And)\\s+((?:(?:Public|Private|Protected|Static|Abstract|Override|Maybe|NotMaybe|Link|Reference|Shared)\\s+)*)(?:(As)\\s+)?(?!(?:Integer|Long|Float|Double|Boolean|String|Void|List|Map|Func|Error|Terminal|System|File|Directory|Path|Text|Math|MathI|MathL|MathF|MathD|Bits|Unsafe|Memory|Graphics|GraphicsEvent|Audio|Font|TtfFont|Svg|Theme|Process|Clipboard|Assets|StringBuilder|Random|Vector2F|Vector2I|Vector3F|Vector3I|Vector4F|Vector4I|AlLang|AlFormat|AlSyntax|Gpu|GpuShaders|Spirv|SpirvCompiler|GpuBuffer|GpuBufferF32|GpuBufferI32|Vec2|Vec3|Vec4)\\b)([A-Z][A-Za-z0-9_]*)",
+      "captures": {
+        "1": {
+          "name": "keyword.other.al"
+        },
+        "2": {
+          "name": "storage.type.modifier.al"
+        },
+        "3": {
+          "name": "keyword.other.al"
+        },
+        "4": {
+          "name": "entity.name.type.class.al"
+        }
+      }
+    }
+  }
+}

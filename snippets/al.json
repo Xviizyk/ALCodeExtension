@@ -1,0 +1,199 @@
+{
+  "Main": {
+    "prefix": "main",
+    "body": [
+      "Use Terminal",
+      "",
+      "Class ${1:${TM_FILENAME_BASE}} {",
+      "\tMain () {",
+      "\t\t$0",
+      "\t}",
+      "}"
+    ],
+    "description": "Entry class with Main()"
+  },
+  "Use": {
+    "prefix": "use",
+    "body": "Use ${1:Module}",
+    "description": "Import module"
+  },
+  "Use As": {
+    "prefix": "useas",
+    "body": "Use ${1:../../thirdparty/Example} As ${2:Alias}",
+    "description": "Import module with relative path and alias"
+  },
+  "Embed": {
+    "prefix": "embed",
+    "body": "Embed \"${1:path}\" As \"${2:key}\"",
+    "description": "Embed asset file or folder"
+  },
+  "Class": {
+    "prefix": "class",
+    "body": [
+      "Class ${1:${TM_FILENAME_BASE}} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Class declaration"
+  },
+  "Field": {
+    "prefix": "set",
+    "body": "Set ${1:Name} As ${2|Public,Private,Protected|} ${3:Integer}",
+    "description": "Field or local variable"
+  },
+  "Link": {
+    "prefix": "link",
+    "body": "Set ${1:ref} As Link As ${2:Type} = ${3:source}",
+    "description": "Borrowed Link variable"
+  },
+  "Maybe": {
+    "prefix": "maybe",
+    "body": "Set ${1:opt} As Maybe ${2:String} = Null",
+    "description": "Nullable Maybe variable"
+  },
+  "Method": {
+    "prefix": "method",
+    "body": [
+      "${1:Name} (${2}) {",
+      "\t$0",
+      "} As ${3:Void}"
+    ],
+    "description": "Method declaration"
+  },
+  "If": {
+    "prefix": "if",
+    "body": [
+      "If (${1:condition}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "If statement"
+  },
+  "IfElse": {
+    "prefix": "ifelse",
+    "body": [
+      "If (${1:condition}) {",
+      "\t$2",
+      "} Else {",
+      "\t$0",
+      "}"
+    ],
+    "description": "If / Else"
+  },
+  "While": {
+    "prefix": "while",
+    "body": [
+      "While (${1:condition}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "While loop"
+  },
+  "For": {
+    "prefix": "for",
+    "body": [
+      "For (${1:i} As Integer In Range(${2:10})) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "For loop over a range"
+  },
+  "ForEach": {
+    "prefix": "foreach",
+    "body": [
+      "For (${1:item} As ${2:Integer} In ${3:list}) {",
+      "\t$0",
+      "}"
+    ],
+    "description": "For loop over a list"
+  },
+  "List": {
+    "prefix": "list",
+    "body": "Set ${1:items} As List As ${2:Integer}",
+    "description": "List variable"
+  },
+  "Map": {
+    "prefix": "map",
+    "body": "Set ${1:table} As Map As ${2:String} And ${3:Integer}",
+    "description": "Map variable"
+  },
+  "Lambda": {
+    "prefix": "lambda",
+    "body": [
+      "Lambda (${1:x} As ${2:Integer}) {",
+      "\t$0",
+      "} As ${3:Boolean}"
+    ],
+    "description": "Anonymous function"
+  },
+  "Generic class": {
+    "prefix": "genclass",
+    "body": [
+      "Class ${1:Name} Of ${2:T} {",
+      "\t$0",
+      "}"
+    ],
+    "description": "Generic class"
+  },
+  "Enum": {
+    "prefix": "enum",
+    "body": [
+      "Enum ${1:Name} { ${2:First}, ${3:Second} }"
+    ],
+    "description": "Enum"
+  },
+  "Interface": {
+    "prefix": "interface",
+    "body": [
+      "Interface ${1:Name} {",
+      "\t${2:Method} () As ${3:Void}",
+      "}"
+    ],
+    "description": "Interface"
+  },
+  "Match": {
+    "prefix": "match",
+    "body": [
+      "Match (${1:value}) {",
+      "\tWhen ${2:1}:",
+      "\t\t$0",
+      "\t\tBreak",
+      "\tDefault:",
+      "\t\tBreak",
+      "}"
+    ],
+    "description": "Match statement (colon form)"
+  },
+  "MatchBlock": {
+    "prefix": "matchblock",
+    "body": [
+      "Match (${1:value}) {",
+      "\tWhen ${2:1} {",
+      "\t\t$0",
+      "\t}",
+      "\tElse {",
+      "\t}",
+      "}"
+    ],
+    "description": "Match statement (braced block form)"
+  },
+  "When": {
+    "prefix": "when",
+    "body": [
+      "When ${1:value}:",
+      "\t$0",
+      "\tBreak"
+    ],
+    "description": "Match When branch"
+  },
+  "TryCatch": {
+    "prefix": "try",
+    "body": [
+      "Try {",
+      "\t$0",
+      "} Catch (${1:e} As Error) {",
+      "}"
+    ],
+    "description": "Try / Catch"
+  }
+}
